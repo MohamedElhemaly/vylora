@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+local.db
+local.db-journal
+local.db-shm
+local.db-wal
+.env.local
+.env*.local
+playwright-report/
+test-results/
+*.log
