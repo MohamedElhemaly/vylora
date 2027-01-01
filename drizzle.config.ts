@@ -1,4 +1,9 @@
+import fs from "node:fs";
 import type { Config } from "drizzle-kit";
+
+if (typeof process.loadEnvFile === "function" && fs.existsSync(".env.local")) {
+  process.loadEnvFile(".env.local");
+}
 
 export default {
   schema: "./src/db/schema.ts",

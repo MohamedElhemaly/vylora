@@ -76,6 +76,12 @@ async function copyBrandLogo() {
 }
 
 async function main() {
+  const dbUrl = process.env.DATABASE_URL?.trim() || "";
+  if (dbUrl.startsWith("libsql://") && !process.env.DATABASE_AUTH_TOKEN?.trim()) {
+    throw new Error(
+      "DATABASE_URL is a remote Turso URL (libsql://...) but DATABASE_AUTH_TOKEN is missing. Add DATABASE_AUTH_TOKEN to .env.local or your shell before running db:seed."
+    );
+  }
   console.log("Seeding VYLORA PHARMA database...");
 
   await copyBrandLogo();
